@@ -26,6 +26,7 @@
 #custom-fleet,
 #custom-hoth,
 #custom-exitnode,
+#custom-kroner,
 #custom-tjek-status,
 #cpu,
 #memory,
@@ -95,6 +96,7 @@ window#waybar {
 #custom-fleet,
 #custom-hoth,
 #custom-exitnode,
+#custom-kroner,
 #custom-tjek-status,
 #cpu,
 #memory,
@@ -231,6 +233,25 @@ window#waybar {
 
 #custom-hoth.offline {
   color: @yellow;
+}
+
+/* kroner: the piggy bank takes the budget's colour, like hoth's light. */
+#custom-kroner,
+#custom-kroner.offline,
+#custom-kroner.none {
+  color: @muted;
+}
+
+#custom-kroner.ok {
+  color: @ok;
+}
+
+#custom-kroner.low {
+  color: @yellow;
+}
+
+#custom-kroner.over {
+  color: @red;
 }
 
 /* exitnode: where the internet goes, like hoth's status light. */

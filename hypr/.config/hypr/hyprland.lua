@@ -316,6 +316,8 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("alacritty -e tjek"))
 -- super+SHIFT+M is exit, plain super+M was free.
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("alacritty -e ncspot"))
+-- B for budget: kroner on hoth over SSH (scripts/kroner.sh).
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/kroner.sh"))
 -- SHIFT on purpose: on a 65% board (the CK65) Escape is the key left of 1,
 -- so a plain super+Escape was one slip away from super+1 and suspended
 -- x220-2 mid-work (2026-10-25).
