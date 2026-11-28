@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=kroner
+GenericName=Budget
+Comment=Budget og posteringer (kroner på hoth over SSH)
+Exec=sh -c "$HOME/.config/hypr/scripts/kroner.sh"
+Icon=accessories-calculator
+Terminal=false
+Categories=Office;Finance;
+Keywords=budget;penge;bank;kroner;
