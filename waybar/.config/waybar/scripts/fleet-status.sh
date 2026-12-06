@@ -18,6 +18,14 @@ if [ "${1:-}" = run ]; then
     # The icon turns white while the run is on: ask the bar a few seconds
     # in, once hoth has set its marker.
     ( sleep 3; pkill -RTMIN+9 -x waybar 2>/dev/null ) &
+    # The daily sudo popup from fleet-push runs in a tmux session HERE
+    # (socket "fleet", session "sudo"; its open.sh). If one is going, the
+    # click shows that instead: closing the popup only hid it.
+    if command -v tmux >/dev/null && tmux -L fleet has-session -t sudo 2>/dev/null; then
+        tmux -L fleet attach-session -t sudo
+        pkill -RTMIN+9 -x waybar 2>/dev/null
+        exit 0
+    fi
     # The run lives in a tmux session on hoth (fleet-status there), so Esc
     # only detaches this view and the next click shows the same run again.
     # The session asks its own "Enter lukker" at the end; this script only
