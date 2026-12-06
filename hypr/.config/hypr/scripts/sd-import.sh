@@ -47,7 +47,8 @@ eject() {
 cd "$mp" || { echo "  Kortet ($mp) er ikke tilgængeligt."; pause 1; }
 
 # Photos and videos only, relative paths, NUL-separated (names may hold spaces).
-mapfile -d '' all < <(find DCIM -type f \( -iname '*.nef' -o -iname '*.nrw' -o -iname '*.jpg' \
+mapfile -d '' all < <(find DCIM -type f \( -iname '*.nef' -o -iname '*.nrw' -o -iname '*.rw2' -o -iname '*.cr2' -o -iname '*.cr3' \
+    -o -iname '*.arw' -o -iname '*.raf' -o -iname '*.orf' -o -iname '*.jpg' \
     -o -iname '*.jpeg' -o -iname '*.dng' -o -iname '*.heic' -o -iname '*.mov' -o -iname '*.mp4' \
     -o -iname '*.tif' -o -iname '*.tiff' \) -print0 | sort -z)
 
