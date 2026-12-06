@@ -18,12 +18,19 @@ if [ "${1:-}" = run ]; then
     # The icon turns white while the run is on: ask the bar a few seconds
     # in, once hoth has set its marker.
     ( sleep 3; pkill -RTMIN+9 -x waybar 2>/dev/null ) &
-    ssh -t -o ConnectTimeout=5 hoth ".local/bin/fleet-status $host --run" || echo "hoth svarer ikke over SSH."
+    # The run lives in a tmux session on hoth (fleet-status there), so Esc
+    # only detaches this view and the next click shows the same run again.
+    # The session asks its own "Enter lukker" at the end; this script only
+    # pauses when hoth could not be reached at all.
+    # 255 is ssh's own failure; anything else came from hoth's side.
+    ssh -t -o ConnectTimeout=5 hoth ".local/bin/fleet-status $host --run"
+    if [ $? -eq 255 ]; then
+        printf '\nhoth svarer ikke over SSH. Enter lukker. '
+        read -r _
+    fi
     # Ask the bar to look again now (custom/fleet's "signal": 9), so a run
     # that cleared everything shows green at once.
     pkill -RTMIN+9 -x waybar 2>/dev/null
-    printf '\nEnter lukker. '
-    read -r _
     exit 0
 fi
 
