@@ -46,11 +46,19 @@ eject() {
 
 cd "$mp" || { echo "  Kortet ($mp) er ikke tilgængeligt."; pause 1; }
 
-# Photos and videos only, relative paths, NUL-separated (names may hold spaces).
-mapfile -d '' all < <(find DCIM -type f \( -iname '*.nef' -o -iname '*.nrw' -o -iname '*.rw2' -o -iname '*.cr2' -o -iname '*.cr3' \
-    -o -iname '*.arw' -o -iname '*.raf' -o -iname '*.orf' -o -iname '*.jpg' \
-    -o -iname '*.jpeg' -o -iname '*.dng' -o -iname '*.heic' -o -iname '*.mov' -o -iname '*.mp4' \
-    -o -iname '*.tif' -o -iname '*.tiff' \) -print0 | sort -z)
+# Every file a camera wrote in DCIM, whatever the make or format, less
+# hidden files and the camera's own index and thumbnail files; and the videos
+# some cameras keep beside it in PRIVATE (AVCHD, Sony's M4ROOT), where the
+# rest is the camera's database. hoth files every photo and video format and
+# names anything else in its push. Relative paths, NUL-separated (names may
+# hold spaces).
+mapfile -d '' all < <({
+    find DCIM -type f ! -name '.*' \
+        ! -iname '*.thm' ! -iname '*.lrv' ! -iname '*.ctg' ! -iname '*.bin' ! -iname '*.dat' \
+        ! -iname '*.ind' ! -iname '*.ini' ! -iname '*.xml' ! -iname '*.db' -print0
+    [ -d PRIVATE ] && find PRIVATE -type f ! -name '.*' \( -iname '*.mts' -o -iname '*.m2ts' \
+        -o -iname '*.mp4' -o -iname '*.mov' -o -iname '*.avi' \) -print0
+} 2>/dev/null | sort -z)
 
 printf '\n  SD-kort: %s\n' "$label"
 if ! seenlist=$(ssh -o BatchMode=yes -o ConnectTimeout=8 "$hoth" "cat $seen 2>/dev/null; true"); then
