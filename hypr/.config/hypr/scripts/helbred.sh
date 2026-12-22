@@ -1,7 +1,7 @@
 #!/bin/sh
 # helbred, the health-data TUI, from any laptop: it runs on hoth over SSH
 # (the data stays there), in an ordinary window rather than a dropdown, since
-# helbred uses Esc itself to step back. super+H, rofi's "helbred" and the
+# helbred uses Esc itself to step back. super+P, rofi's "helbred" and the
 # heart in waybar all come here. A helbred window already open is focused
 # instead of opening a second one.
 if hyprctl clients | grep -q '^[[:space:]]*class: helbred$'; then

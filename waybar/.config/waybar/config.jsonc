@@ -91,12 +91,12 @@
     "on-click": "~/.config/hypr/scripts/kroner.sh"
   },
   "custom/helbred": {
-    // A heart that opens helbred (scripts/helbred.sh, super+H). It shows no
+    // A heart that opens helbred (scripts/helbred.sh, super+P). It shows no
     // state and asks hoth nothing: others can see the screen, and health
     // data stays on hoth.
     "format": "󰗶",
     "tooltip": true,
-    "tooltip-format": "Helbred (super+H)",
+    "tooltip-format": "Helbred (super+P)",
     "on-click": "~/.config/hypr/scripts/helbred.sh"
   },
   "custom/tjek-status": {
