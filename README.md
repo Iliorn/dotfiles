@@ -293,6 +293,7 @@ Until then a change to the config goes into both.
 | `Super + T`               | Open tjek                              |
 | `Super + M`               | Open ncspot                            |
 | `Super + B`               | Open kroner (budget, on hoth over SSH) |
+| `Super + H`               | Open helbred (health, on hoth over SSH) |
 | `Super + Space`           | App launcher (Rofi)                    |
 | `Super + C`               | Close active window                    |
 | `Super + F`               | Fullscreen                             |

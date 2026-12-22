@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=helbred
+GenericName=Helbred
+Comment=Søvn, puls og skridt (helbred på hoth over SSH)
+Exec=sh -c "$HOME/.config/hypr/scripts/helbred.sh"
+Icon=applications-science
+Terminal=false
+Categories=Utility;
+Keywords=helbred;søvn;puls;skridt;garmin;

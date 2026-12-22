@@ -31,6 +31,7 @@
 #custom-hoth,
 #custom-exitnode,
 #custom-kroner,
+#custom-helbred,
 #custom-tjek-status,
 #cpu,
 #memory,
@@ -101,6 +102,7 @@ window#waybar {
 #custom-hoth,
 #custom-exitnode,
 #custom-kroner,
+#custom-helbred,
 #custom-tjek-status,
 #cpu,
 #memory,
@@ -256,6 +258,11 @@ window#waybar {
 
 #custom-kroner.over {
   color: @red;
+}
+
+/* helbred: a plain way in, no state, so it stays as quiet as idle modules. */
+#custom-helbred {
+  color: @grey;
 }
 
 /* exitnode: where the internet goes, like hoth's status light. */

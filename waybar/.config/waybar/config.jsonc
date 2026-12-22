@@ -16,6 +16,7 @@
     "custom/hoth",
     "custom/exitnode",
     "custom/kroner",
+    "custom/helbred",
     "custom/tjek-status",
     "cpu",
     "memory",
@@ -88,6 +89,15 @@
     "signal": 10,
     "tooltip": true,
     "on-click": "~/.config/hypr/scripts/kroner.sh"
+  },
+  "custom/helbred": {
+    // A heart that opens helbred (scripts/helbred.sh, super+H). It shows no
+    // state and asks hoth nothing: others can see the screen, and health
+    // data stays on hoth.
+    "format": "󰗶",
+    "tooltip": true,
+    "tooltip-format": "Helbred (super+H)",
+    "on-click": "~/.config/hypr/scripts/helbred.sh"
   },
   "custom/tjek-status": {
     "format": " {}",
