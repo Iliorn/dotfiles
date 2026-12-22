@@ -74,10 +74,12 @@
     "on-click": "~/.config/hypr/scripts/dropdown.sh tsui tsui"
   },
   "custom/kroner": {
-    // The budget (scripts/kroner-status.sh): green with what is left this
-    // month, yellow when little is, red when over, grey when hoth cannot be
-    // reached. Click opens kroner (scripts/kroner.sh, super+B).
-    "format": "󱀇{}",
+    // The budget (scripts/kroner-status.sh) as a piggy bank alone: green with
+    // money left this month, yellow when little is, red when over, grey when
+    // hoth cannot be reached. The bar shows no amounts, since others can see
+    // the screen; they are in the tooltip. Click opens kroner
+    // (scripts/kroner.sh, super+B).
+    "format": "󱀇",
     "return-type": "json",
     "exec": "$HOME/.config/waybar/scripts/kroner-status.sh",
     "interval": 300,

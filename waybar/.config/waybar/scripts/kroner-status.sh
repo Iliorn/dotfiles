@@ -1,8 +1,9 @@
 #!/bin/sh
-# The budget as a piggy bank in the bar: green with what is left this month
+# The budget as a piggy bank in the bar: green with money left this month
 # (carry-over from earlier months included, as on kroner's budget screen),
-# yellow under 10 % of the month's budget, red with a minus when over, a
-# "· n" for new lines waiting for review. Grey when hoth cannot be asked.
+# yellow under 10 % of the month's budget, red when over, grey when hoth
+# cannot be asked. The bar draws the icon alone (config.jsonc); the amounts
+# and the new lines waiting for review are in the tooltip.
 #
 # The numbers come from kroner on hoth (`kroner status --waybar`, the ansible
 # repo's roles/kroner installs it); the bank data never leaves hoth. Asked
