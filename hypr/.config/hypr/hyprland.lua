@@ -318,6 +318,8 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("alacritty -e tjek"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("alacritty -e ncspot"))
 -- B for budget: kroner on hoth over SSH (scripts/kroner.sh).
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/kroner.sh"))
+-- A for agents: herdr's "coding" session on hoth (scripts/herdr-coding.sh).
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/herdr-coding.sh"))
 -- SHIFT on purpose: on a 65% board (the CK65) Escape is the key left of 1,
 -- so a plain super+Escape was one slip away from super+1 and suspended
 -- x220-2 mid-work (2026-10-25).

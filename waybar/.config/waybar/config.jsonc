@@ -61,7 +61,9 @@
     "exec": "$HOME/.config/waybar/scripts/hoth-status.sh",
     "interval": 60,
     "tooltip": true,
-    "on-click": "~/.config/hypr/scripts/dropdown.sh hoth $HOME/.config/waybar/scripts/hoth-status.sh view"
+    "on-click": "~/.config/hypr/scripts/dropdown.sh hoth $HOME/.config/waybar/scripts/hoth-status.sh view",
+    // Right-click: herdr's "coding" session on hoth (super+A).
+    "on-click-right": "~/.config/hypr/scripts/herdr-coding.sh"
   },
   "custom/exitnode": {
     // Where the internet goes: via hoth (green), direct at home (grey),
