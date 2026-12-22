@@ -293,7 +293,7 @@ Until then a change to the config goes into both.
 | `Super + T`               | Open tjek                              |
 | `Super + M`               | Open ncspot                            |
 | `Super + B`               | Open kroner (budget, on hoth over SSH) |
-| `Super + P`               | Open helbred (health, on hoth over SSH) |
+| `Super + H`               | Open helbred (health, on hoth over SSH) |
 | `Super + Space`           | App launcher (Rofi)                    |
 | `Super + C`               | Close active window                    |
 | `Super + F`               | Fullscreen                             |
@@ -301,7 +301,7 @@ Until then a change to the config goes into both.
 | `Super + Shift + Escape`  | Lock screen + suspend                  |
 | `Super + Shift + M`       | Exit Hyprland                          |
 | `Super + Shift + N`       | Obsidian quick capture                 |
-| `Super + H/J/K/L`         | Move focus (vim-style; arrow keys too) |
+| `Super + arrow keys`      | Move focus                             |
 | `Super + Shift + H/J/K/L` | Resize window                          |
 | `Super + 1–0`             | Switch workspace                       |
 | `Super + Shift + 1–0`     | Move window to workspace               |

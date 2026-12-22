@@ -318,20 +318,14 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("alacritty -e tjek"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("alacritty -e ncspot"))
 -- B for budget: kroner on hoth over SSH (scripts/kroner.sh).
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/kroner.sh"))
--- P for puls (H is focus left): helbred, the health data on hoth over SSH (scripts/helbred.sh).
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/helbred.sh"))
+-- H for helbred: the health data on hoth over SSH (scripts/helbred.sh).
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/helbred.sh"))
 -- A for agents: herdr's "coding" session on hoth (scripts/herdr-coding.sh).
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/herdr-coding.sh"))
 -- SHIFT on purpose: on a 65% board (the CK65) Escape is the key left of 1,
 -- so a plain super+Escape was one slip away from super+1 and suspended
 -- x220-2 mid-work (2026-10-25).
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("hyprlock & systemctl suspend"))
-
--- Fokus (HJKL)
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 
 -- Fokus (piletaster)
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
