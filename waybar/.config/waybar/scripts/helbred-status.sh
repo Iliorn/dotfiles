@@ -7,5 +7,5 @@ out=$(timeout 8 ssh -o BatchMode=yes -o ConnectTimeout=5 hoth ".local/bin/helbre
 if [ -n "$out" ]; then
     printf '%s\n' "$out"
 else
-    printf '%s\n' '{"text": "", "tooltip": "Helbred (super+H)\nhoth svarer ikke", "class": "offline"}'
+    printf '%s\n' '{"text": "helbred", "tooltip": "Helbred (super+H)\nhoth svarer ikke", "class": "offline"}'
 fi
