@@ -6,4 +6,4 @@
 # none of this script's business.
 [ "$1" = device_mounted ] || exit 0
 [ -d "$2/DCIM" ] || exit 0
-exec "$(dirname "$0")/dropdown.sh" sd-import "$(dirname "$0")/sd-import.sh" "$2"
+exec "$(dirname "$0")/dropdown.sh" sd-import "$(dirname "$0")/sd-import.py" "$2"
