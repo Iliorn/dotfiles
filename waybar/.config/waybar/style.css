@@ -8,7 +8,7 @@
    hypr/.config/hypr/scripts/theme.sh, defines the @names used below. Each
    module keeps its own colour so they stay told apart: the clock is purple,
    the special workspace yellow so it does not collide with it, and the bar
-   itself is solid @bg — a terminal has a background, not a tint.
+   itself is solid, a touch lighter than @bg.
 
    =========================
    Grundindstillinger
@@ -47,7 +47,9 @@
    Selve baren
    ========================= */
 window#waybar {
-  background: @bg;
+  /* 5% lighter than the terminals, so the bar reads as its own surface
+     (Mark, 2026-12-23). */
+  background: mix(@bg, #ffffff, 0.05);
   border-bottom: 1px solid @line;
   color: @fg;
 }
@@ -285,9 +287,18 @@ window#waybar {
   color: @ok;
 }
 
-/* A run going on right now, automatic or supervised. */
+/* A run going on right now, automatic or supervised: it pulses, so it is
+   seen out of the corner of the eye. In steps, not a smooth fade: every step
+   is a redraw of the bar. */
+@keyframes fleet-running {
+  from { color: @accent; }
+  to { color: @fg_bright; }
+}
+
 #custom-fleet.running {
-  color: @fg_bright;
+  color: @accent;
+  font-weight: 700;
+  animation: fleet-running 1s steps(4) infinite alternate;
 }
 
 #custom-fleet.pending {

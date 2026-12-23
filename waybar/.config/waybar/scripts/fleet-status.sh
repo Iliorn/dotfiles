@@ -1,12 +1,14 @@
 #!/bin/sh
 # What hoth's fleet-push has waiting for this laptop: nothing (a green icon),
-# a count of things that need a sudo run, or a failed last push.
+# a count of things that need a sudo run, or a failed last push. While a run is
+# on: turning arrows and how far it is.
 # Asked over Tailscale SSH (fleet-status, from the ansible repo's
 # roles/fleet_push), like hoth-status.sh.
 #
 #   fleet-status.sh        one JSON line for waybar (custom/fleet)
-#   fleet-status.sh run    the module's click: list it and run it, asking for
-#                          the sudo password, in a terminal
+#   fleet-status.sh run    the module's click, in a terminal: the run that is
+#                          on, else what waits (asks for the sudo password),
+#                          else how the last run went
 #
 # The laptop's name is its tailnet name, which is what the ansible inventory
 # and fleet-push go by; the hostname is only the fallback.
@@ -47,3 +49,14 @@ fi
 # Unreachable hoth is hoth-status.sh's to show; this one just stays hidden.
 out=$(timeout 8 ssh -o BatchMode=yes -o ConnectTimeout=5 hoth ".local/bin/fleet-status $host --waybar" 2>/dev/null)
 printf '%s\n' "${out:-{\"text\": \"\"\}}"
+
+# While a run is on, ask the bar to look again in a few seconds, so the
+# percentage moves and the icon turns green when it ends. The lock keeps it to
+# one of these at a time: waybar runs this script once per screen, and every
+# one of them starting its own would double for each round.
+case "$out" in
+*'"class": "running"'*)
+    setsid -f flock -n "${XDG_RUNTIME_DIR:-/tmp}/fleet-status.lock" \
+        sh -c 'sleep 3; pkill -RTMIN+9 -x waybar' >/dev/null 2>&1
+    ;;
+esac

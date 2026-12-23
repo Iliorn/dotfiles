@@ -43,8 +43,9 @@
   // hoth's health (scripts/hoth-status.sh): green, red with a count, or grey
   // when hoth cannot be reached. Click for the list.
   // What fleet-push on hoth has waiting for this laptop (scripts/fleet-status.sh):
-  // hidden when nothing, a count when something needs a sudo run, "!" when
-  // the last push failed. Click runs it, asking for the password.
+  // green when nothing, a count when something needs a sudo run, "!" when the
+  // last push failed, arrows and a percentage while a run is on. Click: follow
+  // the run, start what waits, or see how the last one went.
   "custom/fleet": {
     "format": "{}",
     "return-type": "json",
