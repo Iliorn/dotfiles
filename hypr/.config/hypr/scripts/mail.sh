@@ -12,4 +12,10 @@ if hyprctl clients | grep -q "^[[:space:]]*class: $class\$"; then
     exec "$(dirname "$0")/dispatch.sh" "hl.dsp.focus({ window = \"class:^($class)\$\" })" \
         focuswindow "class:^($class)\$" >/dev/null
 fi
+# An aerc whose window was closed while it waited for a locked keyring lives on
+# without a terminal (t480, 2026-12-23) and would take the mailto: links meant
+# for the new one. No mail window is open here, so one without a tty is that.
+for pid in $(pgrep -u "$(id -u)" -x aerc); do
+    [ "$(ps -o tty= -p "$pid" | tr -d ' ')" = "?" ] && kill "$pid"
+done
 setsid -f alacritty --class "$class" --title Mail -e "$start" ${1:+"$1"} >/dev/null 2>&1
