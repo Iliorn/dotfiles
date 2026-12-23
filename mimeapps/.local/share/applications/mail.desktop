@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mail
+GenericName=Mail
+Comment=Gmail i terminalen (aerc)
+Exec=open-mail %u
+Icon=mail-client
+Terminal=false
+Categories=Network;Email;
+MimeType=x-scheme-handler/mailto;
+Keywords=post;gmail;aerc;email;

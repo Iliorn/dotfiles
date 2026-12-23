@@ -71,18 +71,9 @@ settings and tjek current whenever the laptop is online.
 2. **`rclone config`** to create the `dropbox` and `onedrive` remotes (the
    OAuth flow needs a browser), then
    `systemctl --user restart rclone-{dropbox,onedrive}.service`.
-3. **The aerc Gmail password.** The tracked account file is only a template,
-   and the secret must be created on each laptop. Enter the app password at
-   the prompt rather than in the command:
-   ```bash
-   install -Dm600 ~/dotfiles/aerc/.config/aerc/accounts.conf.example \
-                  ~/.config/aerc/accounts.conf
-   secret-tool store --label="aerc Gmail" service aerc \
-                     account mail@example.com
-   stat -c '%a %n' ~/.config/aerc/accounts.conf   # should say 600
-   ```
-   Never rename the example to `accounts.conf` inside this repo or commit a
-   password.
+3. **The Gmail app password.** Open mail (`Super + P`): the first time on a
+   laptop it asks for one, tries it, and keeps it in gnome-keyring. It is never
+   in this repo. `~/.config/aerc/scripts/start.py --setup` asks again.
 
 ## Notes on what Ansible installs
 
@@ -177,7 +168,7 @@ palette; any other stays Nord whatever theme is chosen.
 
 ## Themes
 
-Waybar, rofi, dunst, alacritty, helix, btop, hyprlock, GTK 3/4 apps and the
+Waybar, rofi, dunst, alacritty, helix, btop, hyprlock, aerc, GTK 3/4 apps and the
 Hyprland window borders follow one palette, chosen with `hypr/.config/hypr/scripts/theme.sh`. Nord,
 Gruvbox Dark, Catppuccin Mocha, Tokyo Night and Everforest Dark are included;
 Nord is the default and looks as it did before themes existed.
@@ -185,7 +176,7 @@ Nord is the default and looks as it did before themes existed.
 A palette is a file in `hypr/.config/hypr/themes/`: shell `KEY="#rrggbb"`
 lines for the UI roles (`BG`, `BG_SEL`, `LINE`, `ACCENT`, `RED`, ...) and the 16
 terminal colours (`ANSI0`..`ANSI15`), plus `HELIX`, which is a name and not a
-colour (see below). `theme.sh` renders it into nine generated, gitignored
+colour (see below). `theme.sh` renders it into generated, gitignored
 files, one per program (two for GTK), each of which the tracked config reads:
 
 | Program   | Generated file                                    |
@@ -200,6 +191,7 @@ files, one per program (two for GTK), each of which the tracked config reads:
 | hyprlock  | `~/.config/hypr/state/hyprlock-colors.conf`       |
 | GTK 3     | `~/.config/gtk-3.0/theme.css`                     |
 | GTK 4     | `~/.config/gtk-4.0/theme.css`                     |
+| aerc      | `~/.config/aerc/stylesets/current`                |
 
 The choice is saved in `~/.local/state/theme/current`, per machine.
 
@@ -294,6 +286,7 @@ Until then a change to the config goes into both.
 | `Super + M`               | Open ncspot                            |
 | `Super + B`               | Open kroner (budget, on hoth over SSH) |
 | `Super + H`               | Open helbred (health, on hoth over SSH) |
+| `Super + P`               | Open mail (aerc)                       |
 | `Super + Space`           | App launcher (Rofi)                    |
 | `Super + C`               | Close active window                    |
 | `Super + F`               | Fullscreen                             |

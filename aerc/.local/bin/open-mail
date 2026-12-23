@@ -1,0 +1,4 @@
+#!/bin/sh
+# What mail.desktop runs: xdg-open splits an Exec line at spaces and ignores
+# the quotes in it, so the line has to be one plain word on PATH.
+exec "$HOME/.config/hypr/scripts/mail.sh" "$@"
