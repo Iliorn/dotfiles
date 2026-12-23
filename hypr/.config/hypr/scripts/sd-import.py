@@ -387,17 +387,19 @@ def delete(state, mount):
 
 
 def eject(mount):
-    """Unmount, and power off where the reader allows, so the card can be
-    pulled straight out (Mark, 2026-11-03). udiskie does not mount it again
-    until it is put back in."""
+    """Unmount, so the card can be pulled straight out (Mark, 2026-11-03).
+    udiskie does not mount it again until it is put back in.
+
+    Never `udisksctl power-off`: it takes the READER off the USB bus, not the
+    card, and the t480's is built in, so no card was seen after it (2026-12-23).
+    """
     dev = subprocess.run(["findmnt", "-n", "-o", "SOURCE", "--target", mount],
                          stdout=subprocess.PIPE, text=True).stdout.strip()
     os.chdir("/")
     os.sync()
-    quiet = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
-    if subprocess.run(["udisksctl", "unmount", "-b", dev], **quiet).returncode != 0:
+    if subprocess.run(["udisksctl", "unmount", "-b", dev],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
         raise Failed("Kunne ikke skubbe kortet ud (er en fil på det åben?).")
-    subprocess.run(["udisksctl", "power-off", "-b", dev], **quiet)
 
 
 # --- The screen ------------------------------------------------------------

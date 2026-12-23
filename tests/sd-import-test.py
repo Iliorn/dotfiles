@@ -172,6 +172,8 @@ class Case(unittest.TestCase):
                              sorted("%s\t%d" % (os.path.basename(p), len(d)) for p, d in self.photos.items()))
         self.assertIn("systemctl --user start --no-block foto-sort.service", self.calls())
         self.assertIn("udisksctl unmount -b /dev/fake", self.calls())
+        # It would switch off a built-in card reader until the next boot.
+        self.assertNotIn("power-off", self.calls())
         self.assertIn("100 %", self.frames(out)[-1])
         self.assertIn("6 af 6 filer på kortet (5 billeder og 1 video", ANSI.sub("", out))
 
