@@ -65,4 +65,17 @@ if [[ -n "$state" ]]; then
     exit 1
 fi
 
+# This repo is public: no personal mail address, neither in a file nor as the
+# commit's author (Mark, 2026-12-23: accounts.conf had it from June).
+private='[A-Za-z0-9._+-]+(@|%40)(gmail|googlemail|hotmail|outlook|live|icloud|me|yahoo|proton|protonmail)\.[a-z]+'
+mails=$(git diff --cached -U0 | grep -E '^\+[^+]' | grep -oE "$private" | sort -u || true)
+if [[ -n "$mails" ]]; then
+    note "personal mail address staged, and this repo is public:"
+    printf '%s\n' "$mails" >&2
+    exit 1
+fi
+if ! git var GIT_AUTHOR_IDENT | grep -q '@users\.noreply\.github\.com>'; then
+    fail "the author's mail would be public. Set it to the GitHub one: git config user.email <id>+<name>@users.noreply.github.com"
+fi
+
 exit 0

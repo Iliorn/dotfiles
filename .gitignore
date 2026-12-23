@@ -5,6 +5,10 @@ fish/.config/fish/fish_variables
 hypr/.config/hypr/host.conf
 hypr/.config/hypr/host.lua
 
+# The mail account: it has the address in it and this repo is public. Ansible
+# writes it (roles/dotfiles).
+aerc/.config/aerc/accounts.conf
+
 # Gmail's folder names, written by aerc's scripts/start.py on each machine.
 aerc/.config/aerc/folder-map
 aerc/.config/aerc/folder-map.tmp

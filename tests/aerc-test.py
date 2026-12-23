@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Tests for aerc's helper scripts: python3 tests/aerc-test.py"""
-import configparser
 import importlib.util
 import os
 import re
@@ -40,17 +39,9 @@ class Start(unittest.TestCase):
 
     def test_the_names_the_config_uses_exist(self):
         names = set(self.s.NAMES.values())
-        conf = configparser.ConfigParser(interpolation=None)
-        conf.read_string(read("accounts.conf"))
-        acct = conf["Gmail"]
-        used = {acct["archive"], acct["postpone"], *acct["folders-sort"].split(",")} - {"INBOX"}
         binds = read("binds.conf")
-        used |= set(re.findall(r":move (\w+)<Enter>", binds)) | set(re.findall(r"folder=(\w+)\]", binds))
+        used = set(re.findall(r":move (\w+)<Enter>", binds)) | set(re.findall(r"folder=(\w+)\]", binds))
         self.assertLessEqual(used, names)
-
-    def test_no_password_in_the_tracked_account(self):
-        for url in re.findall(r"^\s*(?:source|outgoing)\s*=\s*(\S+)", read("accounts.conf"), re.M):
-            self.assertNotIn(":", url.split("://")[1].split("@")[0])
 
 
 class ToBrowser(unittest.TestCase):
