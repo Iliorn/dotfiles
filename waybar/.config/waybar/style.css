@@ -262,9 +262,22 @@ window#waybar {
   color: @red;
 }
 
-/* helbred: a plain way in, no state, so it stays as quiet as idle modules. */
-#custom-helbred {
+/* helbred: how long since hoth last fetched from Garmin. */
+#custom-helbred,
+#custom-helbred.offline {
   color: @grey;
+}
+
+#custom-helbred.ok {
+  color: @ok;
+}
+
+#custom-helbred.old {
+  color: @yellow;
+}
+
+#custom-helbred.stale {
+  color: @red;
 }
 
 /* exitnode: where the internet goes, like hoth's status light. */

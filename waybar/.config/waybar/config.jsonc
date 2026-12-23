@@ -92,12 +92,15 @@
     "on-click": "~/.config/hypr/scripts/kroner.sh"
   },
   "custom/helbred": {
-    // A heart that opens helbred (scripts/helbred.sh, super+H). It shows no
-    // state and asks hoth nothing: others can see the screen, and health
-    // data stays on hoth.
+    // A heart that opens helbred (scripts/helbred.sh, super+H). Green when
+    // hoth has fetched from Garmin within a day, yellow within a week, red
+    // after that, grey when hoth cannot be reached. Only about the fetching:
+    // others can see the screen, and health data stays on hoth.
     "format": "󰗶",
+    "return-type": "json",
+    "exec": "$HOME/.config/waybar/scripts/helbred-status.sh",
+    "interval": 900,
     "tooltip": true,
-    "tooltip-format": "Helbred (super+H)",
     "on-click": "~/.config/hypr/scripts/helbred.sh"
   },
   "custom/tjek-status": {
