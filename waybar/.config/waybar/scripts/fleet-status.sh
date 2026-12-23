@@ -31,7 +31,9 @@ if [ "${1:-}" = run ]; then
     # The session asks its own "Enter lukker" at the end; this script only
     # pauses when hoth could not be reached at all.
     # 255 is ssh's own failure; anything else came from hoth's side.
-    ssh -t -o ConnectTimeout=5 hoth ".local/bin/fleet-status $host --run"
+    # The theme's name goes along, so the screen drawn there matches here.
+    theme=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/theme/current" 2>/dev/null | tr -cd 'a-z0-9-')
+    ssh -t -o ConnectTimeout=5 hoth ".local/bin/fleet-status $host --run $theme"
     if [ $? -eq 255 ]; then
         printf '\nhoth svarer ikke over SSH. Enter lukker. '
         read -r _
