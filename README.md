@@ -217,8 +217,9 @@ The tracked configs say `theme = "current"` and `color_theme = "current"`.
 
 hyprlock and GTK are not signalled either. hyprlock reads its colours each time
 it starts: `hyprlock.conf` does `source = ./state/hyprlock-colors.conf`
-(relative to the config file), which defines `$fg`, `$fg_bright`, `$accent` and
-`$red`; the wallpaper and its blur are not themed. A missing file is only a
+(relative to the config file), which defines `$bg`, `$bg_alt`, `$fg`,
+`$fg_bright`, `$accent`, `$red` and `$red_hex`. The background is the theme's
+flat `$bg`, with animations off, so the desktop never shows through. A missing file is only a
 logged error and hyprlock falls back to its own colours, so `ensure` matters
 here. For GTK, the tracked `gtk.css` in each directory is just
 `@import url("theme.css");` (resolved next to it), and the generated file holds
