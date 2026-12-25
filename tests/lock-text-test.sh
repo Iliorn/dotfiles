@@ -23,4 +23,14 @@ POWER_SUPPLY_DIR=$d "$t" status | grep -q % && fail "battery shown without one"
 mkdir "$d/BAT0" "$d/BAT1"; echo 90 >"$d/BAT0/capacity"; echo 66 >"$d/BAT1/capacity"
 POWER_SUPPLY_DIR=$d "$t" status | grep -q '78 %$' || fail "two batteries are not averaged"
 "$t" host | grep -q '^[^@]*@[^@]*$' || fail host
+
+# The cursor: every call flips it, and a second screen asking at the same
+# moment gets the same answer.
+XDG_RUNTIME_DIR=$d; export XDG_RUNTIME_DIR
+nbsp=$(printf '\302\240')
+for want in █ "$nbsp" █ "$nbsp"; do
+    [ "$("$t" cursor)" = "$want" ] || fail "the cursor did not flip to '$want'"
+    [ "$("$t" cursor)" = "$want" ] || fail "two screens show different cursors"
+    sleep 0.4
+done
 echo ok

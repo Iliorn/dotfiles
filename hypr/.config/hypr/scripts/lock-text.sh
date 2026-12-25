@@ -4,6 +4,7 @@
 #   lock-text.sh clock [HH:MM]   the time in ASCII block letters, six lines
 #   lock-text.sh host            user@machine
 #   lock-text.sh status          date and battery
+#   lock-text.sh cursor          a block or a blank, in turn
 #
 # hyprlock runs this with the screen locked: print nothing private here.
 set -eu
@@ -56,5 +57,21 @@ status)
     b=$(battery)
     printf '%s%s\n' "$(date +'%A %-d. %B')" "${b:+$nbsp$nbsp$b}"
     ;;
-*) echo "usage: lock-text.sh clock [HH:MM] | host | status" >&2; exit 2 ;;
+cursor)
+    # Every call flips it, but calls less than 0.25 s apart are two screens
+    # asking at once and get the same answer. Not by the time of day: hyprlock's
+    # 500 ms are a little long, so the blink stuttered whenever they slid past a
+    # half second. /proc/uptime is seconds with two decimals; without the point,
+    # hundredths.
+    state=${XDG_RUNTIME_DIR:?}/lock-cursor
+    read -r now _ </proc/uptime
+    now=${now%.*}${now#*.}
+    read -r on at 2>/dev/null <"$state" || { on=0 at=0; }
+    if [ $((now - at)) -ge 25 ]; then
+        on=$((1 - on))
+        echo "$on $now" >"$state"
+    fi
+    if [ "$on" = 1 ]; then echo █; else echo "$nbsp"; fi
+    ;;
+*) echo "usage: lock-text.sh clock [HH:MM] | host | status | cursor" >&2; exit 2 ;;
 esac
