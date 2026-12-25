@@ -328,6 +328,9 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/herdr-coding.
 -- so a plain super+Escape was one slip away from super+1 and suspended
 -- x220-2 mid-work (2026-10-25).
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("hyprlock & systemctl suspend"))
+-- L for lock: the screen only, no suspend. pidof as in hypridle.conf, so a
+-- second lock screen is never started.
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
 -- Fokus (piletaster)
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

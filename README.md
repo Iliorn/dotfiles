@@ -292,6 +292,7 @@ Until then a change to the config goes into both.
 | `Super + C`               | Close active window                    |
 | `Super + F`               | Fullscreen                             |
 | `Super + V`               | Toggle floating                        |
+| `Super + L`               | Lock screen                            |
 | `Super + Shift + Escape`  | Lock screen + suspend                  |
 | `Super + Shift + M`       | Exit Hyprland                          |
 | `Super + Shift + N`       | Obsidian quick capture                 |
